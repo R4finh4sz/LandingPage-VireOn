@@ -1,21 +1,13 @@
 export const WHATSAPP_NUMBER = '5511974475770'
 export const WHATSAPP_DISPLAY = '(11) 97447-5770'
 
+// Espelha as cores do tailwind.config.js; usadas onde classes não alcançam (canvas).
 export const C = {
-  ink: '#070B14',
-  ink2: '#0E1424',
-  ink3: '#161F38',
-  paper: '#F5F6F3',
-  paper2: '#FFFFFF',
-  blue: '#3159FF',
-  blueBright: '#5B7CFF',
-  blueSoft: 'rgba(49,89,255,0.10)',
-  blueGlow: 'rgba(49,89,255,0.35)',
-  money: '#3FD69C',
-  textDimDark: '#8E96B0',
-  textDimLight: '#6B7280',
-  lineDark: 'rgba(120,145,255,0.14)',
-  lineLight: '#E4E5E0',
+  ink: '#05070B',
+  accent: '#2F6BFF',
+  accentRgb: '47,107,255',
+  signal: '#22E1FF',
+  signalRgb: '34,225,255',
 }
 
 export function buildWhatsAppLink({ nome, empresa, whatsapp, segmento }) {

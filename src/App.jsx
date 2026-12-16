@@ -1,5 +1,4 @@
 import React from 'react'
-import { C } from './lib/branding'
 import Nav from './components/Nav'
 import HeroSection from './components/HeroSection'
 import ResultsSection from './components/ResultsSection'
@@ -8,10 +7,12 @@ import PainSection from './components/PainSection'
 import PortfolioSection from './components/PortfolioSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
+import { CursorGlow } from './components/ui'
 
 export default function App() {
   return (
-    <div className="font-body" style={{ background: C.ink }}>
+    <div className="min-h-screen bg-ink font-sans text-mute antialiased">
+      <CursorGlow />
       <Nav />
       <main>
         <HeroSection />

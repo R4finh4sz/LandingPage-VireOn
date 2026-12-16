@@ -24,25 +24,35 @@ npm run dev
 
 Mantenha os textos de cada seção no próprio componente. Estilos usados por toda a página ficam no CSS global; cores e contato ficam em `branding.js`.
 
+## Linguagem visual
+
+Tema escuro com aparência técnica: fundo `ink`, linhas finas (`edge`), cantos retos e um único azul de destaque (`accent`), com ciano (`signal`) só como sinal de estado ou de foco. Evite gradientes de fundo, cards arredondados e ícones em fundo pastel. Cores e fontes estão no `tailwind.config.js`; `src/lib/branding.js` repete só as cores usadas no canvas.
+
+## Interações
+
+Todas ficam em `src/components/ui.jsx` (e `NetworkCanvas.jsx` no hero) e respeitam `prefers-reduced-motion` e dispositivos sem mouse:
+
+- `Reveal`: entrada ao rolar. `Scramble`: texto que decodifica. `Magnetic`/`Cta`: botão atraído pelo cursor.
+- `Spotlight`: brilho e borda que seguem o cursor; com `tilt`, inclina o card em 3D.
+- `CursorGlow`: halo de luz que segue o cursor. `NetworkCanvas`: rede de nós que reage ao mouse e pausa fora da tela.
+- Hero: terminal que digita o diagnóstico (ilustrativo). Processo: linha do tempo ligada à rolagem. Rotina: interruptor "Hoje / Com a Vireon".
+
 ## Espaçamento
 
-- Margens laterais: 24 px no celular e 48 px a partir de 768 px; conteúdo principal limitado a 1152 px.
-- Seções: 80 px acima e abaixo no celular e 112 px no desktop. Entre seções consecutivas com o mesmo fundo, cada uma fornece metade desse intervalo.
-- Introdução e conteúdo: 40 px no celular e 48 px no desktop; grades de cartões usam 24 px entre itens.
-- Primeira seção: recuo superior de 48 px no celular e 64 px no desktop, sem somar padding no contêiner interno.
-- Links internos: reserva de 128 px no celular e 144 px no desktop para o menu fixo.
+- Contêiner `WRAP` (`ui.jsx`): até 1280 px, margens laterais de 24 px no celular e 48 px a partir de 768 px.
+- Seções: `py-20` no celular e `py-28` no desktop. Seções alternam entre `ink` e `panel`, separadas por linha `edge`.
+- Cabeçalho de seção (`SectionHeader`): índice técnico, título à esquerda e texto à direita; 48 px abaixo no celular e 64 px no desktop.
+- Barra de navegação fixa de 72 px; links internos reservam 72 px (`scroll-margin-top`).
 
 ## Tipografia
 
-- Barlow para títulos e Source Sans 3 para textos e controles.
-- Texto de leitura, campos, navegação e botões: `text-base` (1 rem, normalmente 16 px).
-- Categorias, mensagens auxiliares e rodapé: `text-sm` (0,875 rem, normalmente 14 px).
-- Títulos dos cartões: `text-xl` (1,25 rem, normalmente 20 px).
-- Títulos de seção: 30 px no celular e 36 px a partir de 640 px. O título principal tem escala própria.
-- O menu completo aparece a partir de 1024 px para acomodar a logo e os textos sem apertar os links.
+- Space Grotesk para títulos, IBM Plex Sans para textos e JetBrains Mono para rótulos, navegação e botões (sempre em caixa alta, com `tracking` aberto).
+- Texto de leitura e campos: `text-base` (16 px) ou maior. Rótulos mono, categorias e mensagens auxiliares: `text-sm` (14 px). Nada abaixo disso.
+- Títulos de seção: 30 px no celular, 36 px a partir de 640 px e 48 px a partir de 768 px. Títulos de item: `text-xl`.
+- O menu completo aparece a partir de 1024 px; abaixo disso, menu em tela cheia.
 
 ## Conteúdo e contato
 
 O formulário valida os dados e prepara uma mensagem no WhatsApp. O visitante precisa enviar a mensagem por lá para concluir o contato.
 
-As fontes Barlow e Source Sans 3 são carregadas pelo Google Fonts, com fonte local de fallback. Os indicadores de resultados exibidos na página precisam ser sustentados por dados reais antes da publicação.
+As fontes são carregadas pelo Google Fonts, com fonte local de fallback. Os indicadores de resultados exibidos na página precisam ser sustentados por dados reais antes da publicação.
